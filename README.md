@@ -2,11 +2,11 @@
 
 <img src="assets/hero.svg" width="100%" alt="Yassir Hamri - Data and AI engineering" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3500&pause=1000&color=F5CD8A&center=true&vCenter=true&width=900&lines=Since+when+were+you+under+the+impression+this+was+a+normal+README%3F;Admiration+is+the+furthest+thing+from+understanding.+Read+my+code.;Kudake%2C+Kyoka+Suigetsu.+(the+globe+is+real+though%2C+pure+SVG+math);Everything+is+going+according+to+plan." alt="Since when were you under the impression this was a normal README?" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3500&pause=1000&color=E8C682&center=true&vCenter=true&width=900&lines=Since+when+were+you+under+the+impression+this+was+a+normal+README%3F;Admiration+is+the+furthest+thing+from+understanding.+Read+my+code.;Kudake%2C+Kyoka+Suigetsu.+(the+globe+is+real+though%2C+pure+SVG+math);Everything+is+going+according+to+plan." alt="Since when were you under the impression this was a normal README?" /></a>
 
-<a href="https://yassir-hamri-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-visit-f5cd8a?style=for-the-badge&logo=vercel&logoColor=white&labelColor=14110c" alt="Portfolio" /></a>
-<a href="https://linkedin.com/in/yassir-hamri"><img src="https://img.shields.io/badge/LinkedIn-connect-c99a5b?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=14110c" alt="LinkedIn" /></a>
-<a href="https://github.com/yassirHam"><img src="https://img.shields.io/badge/Based_in-Morocco-70d69e?style=for-the-badge&logo=googlemaps&logoColor=white&labelColor=14110c" alt="Based in Morocco" /></a>
+<a href="https://yassir-hamri-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-visit-e8c682?style=for-the-badge&logo=vercel&logoColor=faf7f0&labelColor=1b1b1b" alt="Portfolio" /></a>
+<a href="https://linkedin.com/in/yassir-hamri"><img src="https://img.shields.io/badge/LinkedIn-connect-d6d2c4?style=for-the-badge&logo=linkedin&logoColor=faf7f0&labelColor=1b1b1b" alt="LinkedIn" /></a>
+<a href="https://github.com/yassirHam"><img src="https://img.shields.io/badge/Based_in-Morocco-d9ac66?style=for-the-badge&logo=googlemaps&logoColor=faf7f0&labelColor=1b1b1b" alt="Based in Morocco" /></a>
 
 <br/><br/>
 
@@ -17,6 +17,7 @@
 
 <img src="assets/h-stack.svg" width="100%" alt="My stack" />
 <img src="assets/stack.svg" width="100%" alt="Tech stack as floating isometric cubes" />
+<img src="https://www.gitskins.com/api/section/stack?username=yassirHam&theme=satan&style=aura" width="100%" alt="GitSkins Language Stack" />
 
 <br/><br/>
 
@@ -38,6 +39,8 @@
 
 <img src="assets/h-contrib.svg" width="100%" alt="Commit city" />
 <img src="assets/contrib-city.svg" width="100%" alt="3D contribution graph" />
+<img src="https://www.gitskins.com/api/section/stats?username=yassirHam&theme=satan&style=aura" width="100%" alt="GitSkins Profile Signal" />
+<img src="https://www.gitskins.com/api/section/heatmap?username=yassirHam&theme=satan&style=aura" width="100%" alt="GitSkins Contribution Activity" />
 
 <br/><br/>
 
