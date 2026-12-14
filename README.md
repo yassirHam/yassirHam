@@ -1,3 +1,6 @@
+**Yassir Hamri — Final-Year AI Engineering Student (Cycle Ingénieur, ENSA Al Hoceima, Morocco)**  
+**PFE internship starting January / February 2027** in **AI Engineering, LLMs, RAG, Data, ML, DL, AI Agents, Agentic AI, and MLOps**.
+
 <div align="center">
 
 <img src="assets/hero.svg" width="100%" alt="Yassir Hamri - Data and AI engineering" />
@@ -5,6 +8,7 @@
 <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3500&pause=1000&color=F5CD8A&center=true&vCenter=true&width=900&lines=Since+when+were+you+under+the+impression+this+was+a+normal+README%3F;Admiration+is+the+furthest+thing+from+understanding.+Read+my+code.;Kudake%2C+Kyoka+Suigetsu.+(the+globe+is+real+though%2C+pure+SVG+math);Everything+is+going+according+to+plan." alt="Since when were you under the impression this was a normal README?" /></a>
 
 <a href="https://yassir-hamri-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-visit-f5cd8a?style=for-the-badge&logo=vercel&logoColor=white&labelColor=14110c" alt="Portfolio" /></a>
+<a href="https://yassir-hamri-portfolio.vercel.app/pfe-2027/"><img src="https://img.shields.io/badge/PFE_2027-Jan–Feb_2027-d9ac66?style=for-the-badge&logo=vercel&logoColor=white&labelColor=14110c" alt="PFE 2027 Profile" /></a>
 <a href="https://linkedin.com/in/yassir-hamri"><img src="https://img.shields.io/badge/LinkedIn-connect-c99a5b?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=14110c" alt="LinkedIn" /></a>
 <a href="https://github.com/yassirHam"><img src="https://img.shields.io/badge/Based_in-Morocco-70d69e?style=for-the-badge&logo=googlemaps&logoColor=white&labelColor=14110c" alt="Based in Morocco" /></a>
 
