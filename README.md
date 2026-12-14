@@ -1,6 +1,7 @@
 **Yassir Hamri — Final-Year AI Engineering Student (Cycle d'Ingénieur, ENSA Al Hoceima, Morocco)**  
 **PFE internship starting January / February 2027** in **AI Engineering, LLMs, RAG, Data, ML, DL, AI Agents, Agentic AI, and MLOps**.  
-Former **UM6P DOT** Full-Stack AI Intern (Dhakira RAG) · Core stack: **PyTorch, RAG, QLoRA, LangGraph, FastAPI, Spring Boot, Apache Spark, Kafka, Docker, Kubernetes, Terraform, MLOps**.
+Former **UM6P DOT** Full-Stack AI Intern (Dhakira RAG) · Core stack: **PyTorch, RAG, QLoRA, LangGraph, FastAPI, Spring Boot, Apache Spark, Kafka, Docker, Kubernetes, Terraform, MLOps**.  
+Flagship Repositories: [The Third Eye (NASA Space Apps)](https://github.com/yassirHam/THE-THIRD-EYE-NASA-APPS-CHALLENGE) · [Dhakira (UM6P RAG)](https://github.com/yassirHam/UM6P_DHAKIRA) · [ORION (Multimodal AI)](https://github.com/yassirHam/orion) · [SENTINEL (K8s/MLOps)](https://github.com/yassirHam/sentinel) · [7didan (AI CRM)](https://github.com/yassirHam/7didan-marketing) · [PFE 2027 Profile](https://yassir-hamri-portfolio.vercel.app/pfe-2027/) · [CV (PDF)](https://yassir-hamri-portfolio.vercel.app/assets/YASSIR_HAMRI_CV.pdf)
 
 <div align="center">
 
