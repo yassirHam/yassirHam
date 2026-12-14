@@ -1,5 +1,6 @@
-**Yassir Hamri — Final-Year AI Engineering Student (Cycle Ingénieur, ENSA Al Hoceima, Morocco)**  
-**PFE internship starting January / February 2027** in **AI Engineering, LLMs, RAG, Data, ML, DL, AI Agents, Agentic AI, and MLOps**.
+**Yassir Hamri — Final-Year AI Engineering Student (Cycle d'Ingénieur, ENSA Al Hoceima, Morocco)**  
+**PFE internship starting January / February 2027** in **AI Engineering, LLMs, RAG, Data, ML, DL, AI Agents, Agentic AI, and MLOps**.  
+Former **UM6P DOT** Full-Stack AI Intern (Dhakira RAG) · Core stack: **PyTorch, RAG, QLoRA, LangGraph, FastAPI, Spring Boot, Apache Spark, Kafka, Docker, Kubernetes, Terraform, MLOps**.
 
 <div align="center">
 
