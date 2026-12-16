@@ -48,7 +48,7 @@ FONT_FACES = {  # css family -> [(source file, weight)]
     "SG": [("SpaceGrotesk", 400), ("SpaceGrotesk", 700)],
     "JB": [("JetBrainsMono", 500)],
 }
-CHARSET = "".join(chr(c) for c in range(32, 127)) + "·→ōŌ–—’×é°"
+CHARSET = "".join(chr(c) for c in range(32, 127)) + "·→ōŌ–—’×é°“”"
 
 
 @lru_cache(None)
@@ -308,52 +308,6 @@ def hero():
     )
 
 
-STACK = [
-    (
-        "LANGUAGES",
-        [
-            ("py", "Python"),
-            ("java", "Java"),
-            ("c", "C"),
-            ("cpp", "C++"),
-            ("js", "JavaScript"),
-            ("ts", "TypeScript"),
-        ],
-    ),
-    (
-        "AI + DATA",
-        [
-            ("pytorch", "PyTorch"),
-            ("sklearn", "scikit-learn"),
-            ("postgres", "PostgreSQL"),
-            ("mysql", "MySQL"),
-            ("selenium", "Selenium"),
-        ],
-    ),
-    (
-        "BACKEND",
-        [
-            ("fastapi", "FastAPI"),
-            ("spring", "Spring Boot"),
-            ("rabbitmq", "RabbitMQ"),
-            ("git", "Git"),
-            ("linux", "Linux"),
-        ],
-    ),
-    (
-        "CLOUD + OPS",
-        [
-            ("docker", "Docker"),
-            ("kubernetes", "Kubernetes"),
-            ("terraform", "Terraform"),
-            ("githubactions", "Actions"),
-            ("aws", "AWS"),
-            ("azure", "Azure"),
-        ],
-    ),
-]
-
-
 def plate(width, depth=12, lit=False):
     scale = width / 200
     surface = "metal" if lit else "glass"
@@ -365,60 +319,231 @@ def plate(width, depth=12, lit=False):
 </g>"""
 
 
-def stack():
-    art = [
-        '<rect width="320" height="500" fill="url(#dots)"/>',
-        '<path d="M82 76V425M154 47V445M226 76V425" stroke="#d9ac66" stroke-dasharray="4 6" opacity=".65"/>',
-    ]
-    mobile = ['<rect width="155" height="500" fill="url(#dots)"/>']
-    symbols = [
-        '<path d="M-20 -18l-24 18 24 18M20 -18l24 18 -24 18M10 -26l-20 52"/>',
-        '<ellipse rx="31" ry="13" cy="-15"/><path d="M-31 -15v31a31 13 0 0 0 62 0v-31M-31 0a31 13 0 0 0 62 0"/>',
-        '<path d="M-29 -9h58v-16h-58zM-29 9h58v16h-58zM-22 -17h6m-6 34h6"/>',
-        '<path d="M-22 19a17 17 0 0 1 -1 -34a24 24 0 0 1 45 3a16 16 0 0 1 0 31Z"/>',
-    ]
-    for i, ((title, tools), symbol) in enumerate(zip(STACK, symbols)):
-        y = 75 + 116 * i
-        layer = f"""<g transform="translate(154 {y})">
-<ellipse rx="150" ry="71" fill="url(#halo)" opacity=".5"/>
-{plate(234,14,i==0)}
-<g transform="matrix(.95 .44 -.95 .44 0 0)" fill="none" stroke="{'#241f19' if i==0 else GOLD}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{symbol}</g>
-<path d="M-73 30l14 6.6m7 3.4 5 2.4" stroke="#fff6db" stroke-width="3" class="pulse"/>
+# The first two layers represent projects in the profile: ORION, Medical Bot and Dhakira.
+STACK = [
+    (
+        "MACHINE LEARNING + VISION",
+        "network",
+        [
+            ("pytorch", "PyTorch"),
+            ("sklearn", "scikit-learn"),
+            ("qlora", "QLoRA"),
+            ("clip", "CLIP"),
+            ("vlm", "VLMs"),
+            ("peft", "PEFT"),
+        ],
+    ),
+    (
+        "LLMs + RETRIEVAL",
+        "search",
+        [
+            ("rag", "RAG"),
+            ("langgraph", "LangGraph"),
+            ("faiss", "FAISS"),
+            ("vector", "pgvector"),
+            ("embed", "Embeddings"),
+            ("hybrid", "Hybrid search"),
+        ],
+    ),
+    (
+        "LANGUAGES",
+        "code",
+        [
+            ("py", "Python"),
+            ("java", "Java"),
+            ("c", "C"),
+            ("cpp", "C++"),
+            ("js", "JavaScript"),
+            ("ts", "TypeScript"),
+        ],
+    ),
+    (
+        "BACKEND + TOOLS",
+        "server",
+        [
+            ("fastapi", "FastAPI"),
+            ("spring", "Spring Boot"),
+            ("rabbitmq", "RabbitMQ"),
+            ("git", "Git"),
+            ("linux", "Linux"),
+            ("selenium", "Selenium"),
+        ],
+    ),
+    (
+        "DATABASES + PIPELINES",
+        "database",
+        [
+            ("postgres", "PostgreSQL"),
+            ("mysql", "MySQL"),
+            ("redis", "Redis"),
+            ("spark", "Spark"),
+            ("kafka", "Kafka"),
+            ("n8n", "n8n"),
+        ],
+    ),
+    (
+        "CLOUD + OPS",
+        "cloud",
+        [
+            ("docker", "Docker"),
+            ("kubernetes", "Kubernetes"),
+            ("terraform", "Terraform"),
+            ("githubactions", "Actions"),
+            ("aws", "AWS"),
+            ("azure", "Azure"),
+        ],
+    ),
+]
+
+# Line icons for concepts without a bundled logo.
+GLYPHS = {
+    "network": "M-11 -7L0 -12 11 -7V7L0 12 -11 7Z M-11 -7L0 0 11 -7M0 0V12M0 -12V0L11 7M0 0L-11 7",
+    "search": "M6 6l6 6M9 -2a11 11 0 1 1 -22 0a11 11 0 1 1 22 0M-7 -4h10M-7 0h7",
+    "code": "M-5 -6l-7 6 7 6M5 -6l7 6 -7 6M2 -9l-4 18",
+    "server": "M-11 -3h22v-8h-22zM-11 3h22v8h-22zM-8 -7h3m-3 14h3",
+    "database": "M-11 -6a11 5 0 1 0 22 0a11 5 0 1 0 -22 0v12a11 5 0 0 0 22 0v-12M-11 0a11 5 0 0 0 22 0",
+    "cloud": "M-7 7a6 6 0 0 1 -1 -12a8 8 0 0 1 15 0a6 6 0 0 1 0 12Z",
+    "qlora": "M-10 11v-22M0 11v-22M10 11v-22M-13 4h6M-3 -6h6M7 1h6",
+    "clip": "M-12 -4v-7h7M12 -4v-7h-7M-12 4v7h7M12 4v7h-7M-8 4l5 -6 4 4 3 -3 4 5M4 -6h.5",
+    "vlm": "M-12 -11h24v17H3l-6 6v-6h-9ZM-8 1l5 -6 5 6M5 -6h3M5 -2h3",
+    "peft": "M-12 0h7l5 -9 5 18 3 -9h4M-12 -10h4M8 10h4",
+    "rag": "M-11 -11H3l5 5v5M-11 -11v22h9M-7 -5h8M-7 0h4M7 7l5 5M8 3a5 5 0 1 1 -10 0a5 5 0 1 1 10 0",
+    "langgraph": "M-8 -9h16v5M8 2v7H-8V4M-12 -11l4 2 -4 3M-3 0h6M-5 0a3 3 0 1 1 -6 0a3 3 0 1 1 6 0M11 0a3 3 0 1 1 -6 0a3 3 0 1 1 6 0",
+    "faiss": "M-12 3h1M-8 -9h1M1 -4h1M-4 9h1M12 -10h1M7 8h1M-1 1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M9 5l4 5",
+    "vector": "M-11 -10v21h22M-6 6L10 -10M1 -10h9v9M-6 0v6h6",
+    "embed": "M-12 -4v8M-8 -9v18M-4 -6v12M0 -11v22M4 -3v6M8 -8v16M12 -5v10",
+    "hybrid": "M-11 -9C0 -9 -6 0 3 0H12M-11 9C0 9 -6 0 3 0M7 -5l5 5 -5 5",
+    "redis": "M-12 -6L0 -12 12 -6 0 0ZM-12 0L0 6 12 0M-12 6L0 12 12 6",
+    "spark": "M0 -13l3 9 10 1 -8 6 3 9 -8 -6 -8 6 3 -9 -8 -6 10 -1Z",
+    "kafka": "M-4 0v-9M-4 0v9M-4 0l11 -6M-4 0l11 6M-8 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-5 -11h2M-5 11h2M8 6h2M8 -6h2",
+    "n8n": "M-12 2h6l5 -10h7M-6 2l5 7h8M6 -8l5 8 -4 9M-12 0v4M-1 -10v4M7 7v4",
+}
+
+STACK_STYLE = """
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .level {animation:float 5s ease-in-out infinite}
+ .stream {animation:flow 3s linear infinite}
+ .sweep {animation:flow 8s linear infinite}
+ .glint {animation:light 5s ease-in-out infinite}
+ .gyro {animation:spin 12s linear infinite}
+}
+@keyframes float {0%,100%{transform:translateY(5px)}50%{transform:translateY(-5px)}}
+@keyframes flow {to{stroke-dashoffset:-100}}
+@keyframes light {0%,25%,100%{opacity:.08}12%{opacity:.9}}
+@keyframes spin {to{transform:rotate(360deg)}}
+</style>
+<radialGradient id="sphere" cx=".28" cy=".18" r=".84">
+ <stop stop-color="#fceabe"/><stop offset=".4" stop-color="#b27a32"/>
+ <stop offset=".86" stop-color="#33271d"/><stop offset="1" stop-color="#d9ac66"/>
+</radialGradient>"""
+
+
+def glyph(key, color=GOLD):
+    return f'<path d="{GLYPHS[key]}" fill="none" stroke="{color}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>'
+
+
+def skill_icon(key):
+    if key in GLYPHS:
+        return f'<rect x="-18" y="-18" width="36" height="36" rx="10" fill="#2e2922" stroke="#826945"/>{glyph(key)}'
+    icon = base64.b64encode((ASSETS / "icons" / (key + ".svg")).read_bytes()).decode()
+    return f'<image href="data:image/svg+xml;base64,{icon}" x="-18" y="-18" width="36" height="36"/>'
+
+
+def signal(path, delay):
+    return f"""<g fill="none" stroke="#e8c682">
+<path d="{path}" opacity=".38"/>
+<path d="{path}" pathLength="100" stroke-width="2.5" stroke-dasharray="7 93" class="stream" style="animation-delay:{delay}s"/>
 </g>"""
-        art.insert(2, layer)
-        mobile.append(f'<g transform="translate(0 {y*.5}) scale(.5)">{layer}</g>')
-        mobile.append(label(160, y - 30, title, 16, GOLD, mono=True, tracking=1))
-        names = [name for _, name in tools]
-        for row in range(2):
-            mobile.append(
+
+
+def layer(index, key):
+    if key == "network":
+        orbit = (
+            """<ellipse rx="46" ry="17" fill="none" stroke="#392315" stroke-width="2" opacity=".5"/>
+<g transform="translate(0 -29)">
+<circle r="46" fill="url(#halo)"/>
+<circle r="23" fill="url(#sphere)" stroke="#fff0cd"/>
+<g opacity=".85">"""
+            + glyph(key, IVORY)
+            + """</g>
+<g transform="rotate(-21) scale(1 .35)">
+<circle r="45" stroke="#fff4cc" fill="none" stroke-width="2"/>
+<g class="gyro"><circle r="45" fill="none" stroke="white" stroke-width="7" stroke-dasharray="9 132"/></g>
+</g></g>"""
+        )
+    else:
+        orbit = f'<g transform="matrix(3 1.4 -3 1.4 0 0)">{glyph(key)}</g>'
+    return f"""<g class="level" style="animation-delay:{-index*.63}s">
+<ellipse rx="143" ry="65" fill="url(#halo)" opacity=".45"/>
+{plate(214,14,index==0)}
+<path d="M-107 0L0 -50 107 0 0 50Z" pathLength="100" stroke="#fff2c3" stroke-width="2.5" stroke-dasharray="9 41" fill="none" class="sweep"/>
+<path d="M-75 22l14 6.6m7 3.4 5 2.4" stroke="#fff6db" stroke-width="3" class="pulse"/>
+{orbit}</g>"""
+
+
+def stack():
+    height = 128 * len(STACK) + 44
+    for mobile in (False, True):
+        width = 476 if mobile else 960
+        center = 75 if mobile else 144
+        scale = 0.55 if mobile else 1
+        left = 156 if mobile else 310
+        art = [f'<rect width="{left-8}" height="{height}" fill="url(#dots)"/>']
+        for offset in (-55, 0, 55):
+            x = center + offset * scale
+            art.append(signal(f"M{x} {height-95}V80", offset / 55))
+        for i, (title, key, skills) in enumerate(STACK):
+            y = 84 + i * 128
+            art.append(
+                f'<g transform="translate({center} {y}) scale({scale})">{layer(i,key)}</g>'
+            )
+            if i:
+                art.append(
+                    f'<path d="M{left} {y-63}H{width-22}" opacity=".2" stroke="#d6d2c4"/>'
+                )
+            art.append(
                 label(
-                    160,
-                    y + row * 27,
-                    " · ".join(names[row * 3 : row * 3 + 3]),
-                    17,
-                    IVORY,
+                    left,
+                    y - 32,
+                    title,
+                    16 if mobile else 17,
+                    GOLD,
+                    mono=True,
+                    tracking=1.3,
                 )
             )
-        if i < 3:
-            mobile.append(f'<path d="M160 {y+53}h281" stroke="#d6d2c4" opacity=".18"/>')
-        art.append(
-            f'<path d="M271 {y}h25l24 -24h32" fill="none" stroke="#d9ac66"/>'
-            + spark(271, y)
+            if mobile:
+                names = [name for _, name in skills]
+                for row in range(2):
+                    art.append(
+                        label(
+                            left,
+                            y + row * 27,
+                            " · ".join(names[3 * row : 3 * row + 3]),
+                            16,
+                            IVORY,
+                        )
+                    )
+                art.append(signal(f"M{left} {y+45}h286", -i * 0.55))
+            else:
+                art.append(signal(f"M251 {y}h15l26 -22H930", -i * 0.55))
+                for j, (icon, name) in enumerate(skills):
+                    x = left + 49 + j * 106
+                    art.append(f"""<g transform="translate({x} {y+4})">
+<circle r="38" class="glint" style="animation-delay:{f(-i*.55+j*.34-2)}s" fill="url(#halo)" opacity=".15"/>
+{skill_icon(icon)}</g>""")
+                    art.append(
+                        label(x, y + 46, name, 15, IVORY, bold=True, anchor="middle")
+                    )
+        panel(
+            "stack-mobile" if mobile else "stack",
+            "My stack",
+            width,
+            height,
+            "\n".join(art),
+            STACK_STYLE,
         )
-        art.append(label(368, y - 18, title, 17, GOLD, mono=True, tracking=1.7))
-        for j, (key, name) in enumerate(tools):
-            x = 405 + 94 * j
-            icon = base64.b64encode(
-                (ASSETS / "icons" / (key + ".svg")).read_bytes()
-            ).decode()
-            art.append(
-                f'<image href="data:image/svg+xml;base64,{icon}" x="{x-18}" y="{y-5}" width="36" height="36"/>'
-            )
-            art.append(label(x, y + 51, name, 15, IVORY, bold=True, anchor="middle"))
-        if i < 3:
-            art.append(f'<path d="M368 {y+71}h550" stroke="#d6d2c4" opacity=".17"/>')
-    panel("stack-mobile", "My stack", 466, 500, "\n".join(mobile))
-    panel("stack", "My stack", 950, 500, "\n".join(art))
 
 
 PROJECTS = [
@@ -538,22 +663,120 @@ def sculpture(key):
     return base + f'<g class="drift">{model}</g>'
 
 
+CARD_STYLE = """
+<linearGradient id="paper" x2=".9" y2=".35">
+ <stop stop-color="#201e1b"/><stop offset=".52" stop-color="#171615"/>
+ <stop offset="1" stop-color="#453622"/>
+</linearGradient>
+<linearGradient id="veil" x2="0" y2="1">
+ <stop stop-color="#121212" stop-opacity=".17"/>
+ <stop offset=".38" stop-color="#121212" stop-opacity=".23"/>
+ <stop offset=".56" stop-color="#141414" stop-opacity=".76"/>
+ <stop offset="1" stop-color="#141414" stop-opacity=".98"/>
+</linearGradient>
+<linearGradient id="shadeText">
+ <stop stop-color="#181716" stop-opacity=".88"/>
+ <stop offset=".4" stop-color="#181716" stop-opacity=".79"/>
+ <stop offset=".75" stop-color="#181716" stop-opacity=".05"/>
+</linearGradient>
+"""
+
+
+def backdrop(key):
+    # The drawings extend beneath the copy, fading toward its left edge.
+    shapes = []
+    if key == "eye":
+        for i in range(22):
+            coords = []
+            for t in range(121):
+                a = math.tau * t / 120
+                r = (28 + i * 9) * (
+                    1 + 0.13 * math.sin(4 * a + i * 0.12) + 0.15 * math.cos(3 * a)
+                )
+                coords.append(f"{f(297+r*math.cos(a))},{f(72+.71*r*math.sin(a))}")
+            shapes.append(f'<polygon points="{" ".join(coords)}"/>')
+    elif key == "dhakira":
+        for i in range(10):
+            y = 4 + 12 * i
+            shapes.append(
+                f'<path d="M-10 {y}Q80 {y-28} 192 {y+18} Q285 {y-19} 440 {y+7}"/>'
+            )
+        shapes.append('<path d="M192 22v108"/>')
+    elif key == "medical":
+        shapes.append(
+            '<path d="M0 106H135l9 -9 9 9h15l11 -23 13 43 13 -99 13 88 9 -27 10 18h12l10 -12 8 12H430" stroke-width="2.5"/>'
+        )
+        for i in range(14):
+            shapes.append(
+                f'<path d="M0 {i*15}H420M{i*30} 0v160m15 0V0" opacity=".23"/>'
+            )
+    elif key == "iot":
+        shapes = [
+            f'<ellipse cx="344" cy="63" rx="{i*15}" ry="{i*11}"/>' for i in range(1, 23)
+        ]
+        shapes.append('<path d="M340 62L108 0M340 62L89 168M340 62L304 170"/>')
+    elif key == "jobs":
+        for i in range(32):
+            y = 98 + 19 * math.sin(i * 0.5) - i * 2.2
+            shapes.append(
+                f'<path d="M{i*14} 162V{f(y)}h7V162" fill="#d9ac66" fill-opacity=".2"/>'
+            )
+        shapes.append(
+            '<path d="M0 98L92 71 143 93 211 33 252 57 335 17 405 32 433 -8" stroke-width="2"/>'
+        )
+    elif key == "crm":
+        for i in range(5):
+            for j in range(4):
+                x, y = 78 * i + 13 * j, 35 * j + 12
+                shapes.append(
+                    f'<path d="M{x} {y}h78l13 35Z"/><circle cx="{x}" cy="{y}" r="3" fill="#ffe9b3"/>'
+                )
+    elif key == "pfe":
+        for row in range(6):
+            for col in range(11):
+                tint = ".35" if (row + 3 * col) % 7 == 0 else ".04"
+                shapes.append(
+                    f'<rect x="{40*col}" y="{26*row}" width="35" height="21" rx="3" fill="#d9ac66" fill-opacity="{tint}"/>'
+                )
+        shapes = ['<g transform="skewY(-8)">' + "".join(shapes) + "</g>"]
+    elif key == "spam":
+        for i in range(12):
+            shapes.append(
+                f'<path d="M0 {i*13}H{140+i*8}l58 -58H432"/><circle cx="{198+i*8}" cy="{i*13-58}" r="3" fill="#e8c682"/>'
+            )
+    return f"""<rect width="420" height="100%" fill="url(#paper)"/>
+<g fill="none" stroke="#e8c682" stroke-width=".9" opacity=".59">{"".join(shapes)}</g>
+<rect width="420" height="100%" fill="url(#shadeText)"/>
+<rect width="420" height="100%" fill="url(#veil)"/>"""
+
+
 def card(key, title, sub, blurb, tags):
     lines = textwrap.wrap(blurb, 44, break_on_hyphens=False)
     body = "".join(
-        label(21, 147 + 23 * i, line, 17, SAND) for i, line in enumerate(lines)
+        label(21, 148 + 23 * i, line, 17, IVORY) for i, line in enumerate(lines)
     )
-    art = f"""<rect x="256" width="164" height="121" fill="url(#dots)"/>
-<circle cx="344" cy="64" r="104" fill="url(#halo)" opacity=".44"/>
+    chips = []
+    x = 20
+    for tag in tags:
+        width = 7.5 * len(tag) + 16
+        chips.append(
+            f'<rect x="{x}" y="220" width="{width}" height="25" rx="6" fill="#2b261f" stroke="#5c4c35"/>'
+        )
+        chips.append(label(x + 8, 237, tag, 12.5, GOLD, mono=True))
+        x += width + 5
+    art = f"""{backdrop(key)}
+<circle cx="344" cy="64" r="100" fill="url(#halo)" opacity=".62"/>
 <g transform="translate(343 60) scale(.90)">{sculpture(key)}</g>
-{label(20,59,title,30,IVORY,bold=True,tracking=-1)}
-{label(21,88,sub,14,GOLD,mono=True)}
+{label(20,56,title,30,IVORY,bold=True,tracking=-1)}
+{label(21,85,sub,14,GOLD,mono=True)}
+<path d="M21 114h213l10 10h176" stroke="#d9ac66" fill="none" opacity=".48"/>
+<path d="M21 114h37" stroke="#fceabe" stroke-width="2.5"/>
 {body}
-<path d="M21 214h378" stroke="#d6d2c4" opacity=".22"/>
-{label(21,241," · ".join(tags),13,IVORY,mono=True)}
-<path d="M381 243l13 -13m-12 0h12v12" stroke="#e8c682" fill="none" stroke-width="2"/>
+{"".join(chips)}
+<circle cx="389" cy="232" r="14" fill="url(#metal)"/>
+<path d="M384 237l10 -10m-9 0h9v9" stroke="#181511" fill="none" stroke-width="2"/>
 """
-    panel("card-" + key, title + " · " + sub, 420, 259, art)
+    panel("card-" + key, title + " · " + sub, 420, 262, art, CARD_STYLE)
 
 
 def links():
@@ -570,6 +793,65 @@ def links():
 <path d="M111 27l12 -12m-11 0h11v11" fill="none" stroke="{ink}" stroke-width="2"/>
 </svg>"""
         write(f"link-{key}.svg", art)
+
+
+def about():
+    # The same paragraph reflows next to the board or below it on a phone.
+    intro = (
+        "Most of my time goes into making LLMs actually useful, fine-tuning them, "
+        "plugging them into real documents, and teaching them to say “I don't know” "
+        "instead of casting Kyōka Suigetsu on you. When I get tired of GPUs, I go bother an ESP32."
+    )
+    pins = "".join(
+        f'<path d="M{i} 51v16 M{i} -51v-16 M51 {i}h16 M-51 {i}h-16"/>'
+        for i in range(-42, 43, 12)
+    )
+    traces = []
+    for side in range(4):
+        for i in range(-3, 4):
+            y = i * 12
+            trace = f"M67 {y}h{27-abs(i)*5}l{abs(i)*16} {i*16}h85"
+            traces.append(f'<g transform="rotate({side*90})">{signal(trace,i*.38)}</g>')
+    board = f"""<circle r="141" fill="url(#halo)" opacity=".6"/>
+<g transform="matrix(.97 .49 -.97 .49 0 0)">
+{"".join(traces)}
+<g stroke="url(#metal)" stroke-width="6">{pins}</g>
+</g>
+<g transform="translate(0 -14)">{plate(198,16)}</g>
+<g transform="translate(0 -24)">{plate(152,14,True)}</g>
+<g transform="translate(0 -25) skewY(-12)">{label(0,6,"ESP32",21,"#201a12",mono=True,anchor="middle")}</g>"""
+    for mobile in (False, True):
+        width = 420 if mobile else 950
+        lines = textwrap.wrap(intro, 43 if mobile else 53, break_on_hyphens=False)
+        first = 153 if mobile else 48
+        line_height = 24 if mobile else 29
+        height = first + (len(lines) - 1) * line_height + 33
+        words = "".join(
+            label(
+                24 if mobile else 36,
+                first + i * line_height,
+                line,
+                17 if mobile else 20,
+                IVORY,
+            )
+            for i, line in enumerate(lines)
+        )
+        position = (
+            "translate(210 84) scale(.65)" if mobile else f"translate(794 {height/2+9})"
+        )
+        art = f"""<rect width="{width}" height="{height}" fill="url(#dots)"/>
+<g transform="{position}">{board}</g>
+<rect width="{width}" height="{height}" fill="url(#{'veil' if mobile else 'shadeText'})"/>
+<path d="M2 {first-14}v{height-first-6}" stroke="#e8c682" stroke-width="5"/>
+{words}"""
+        panel(
+            "about-mobile" if mobile else "about",
+            intro,
+            width,
+            height,
+            art,
+            CARD_STYLE + STACK_STYLE,
+        )
 
 
 def plan():
@@ -608,6 +890,59 @@ def plan():
 {label(219,193,"ORION",26,IVORY,bold=True,tracking=2,anchor="middle")}
 {label(731,193,"SENTINEL",26,IVORY,bold=True,tracking=2,anchor="middle")}"""
     panel("plan", "ORION models deployed on SENTINEL", 950, 222, art)
+
+
+def phases():
+    orion = "M251 14L325 28 371 10M325 28L314 52 286 85M325 28L370 77 314 52M304 51L314 52 327 54"
+    monitor = "M209 50H236L243 41 255 56 268 37 281 44 295 18 302 46 318 40 336 54 349 25 362 44 375 32 383 36 405 21H420"
+    for key, number, title, path, points, blurb in [
+        (
+            "orion",
+            1,
+            "Research",
+            orion,
+            [
+                (251, 14),
+                (325, 28),
+                (371, 10),
+                (314, 52),
+                (286, 85),
+                (370, 77),
+                (304, 51),
+                (327, 54),
+            ],
+            "My research playground. Vision models, time series and knowledge graphs glued together with LangGraph agents, so they can reason about factory sensors and images at the same time.",
+        ),
+        (
+            "sentinel",
+            2,
+            "MLOps",
+            monitor,
+            [(295, 18), (349, 25), (405, 21)],
+            "MLOps on AWS/EKS that deploys models, watches them for drift and rolls back on its own. Infrastructure that doesn't need me awake. That's the plan.",
+        ),
+    ]:
+        lines = textwrap.wrap(blurb, 43, break_on_hyphens=False)
+        body = "".join(
+            label(21, 107 + i * 23, line, 17, IVORY) for i, line in enumerate(lines)
+        )
+        bg = (
+            stars(420, 155)
+            if key == "orion"
+            else '<rect width="420" height="140" fill="url(#dots)"/>'
+        )
+        art = f"""<rect width="420" height="231" fill="url(#paper)"/>
+{bg}
+<rect width="420" height="231" fill="url(#veil)"/>
+<path d="{path}" stroke="#d9ac66" fill="none"/>
+{"".join(spark(x,y,2) for x,y in points)}
+{label(21,35,key.upper(),23,IVORY,bold=True,tracking=1)}
+{label(21,61,f"Phase {number} · {title}",14,GOLD,mono=True)}
+<path d="M21 77H230" stroke="#e8c682" opacity=".45"/>
+{body}
+<path d="M380 45l10 -10m-9 0h9v9" stroke="#faf7f0" fill="none" stroke-width="2" transform="translate(6 24)"/>
+"""
+        panel("phase-" + key, key.upper() + " · " + blurb, 420, 231, art, CARD_STYLE)
 
 
 def footer():
@@ -707,7 +1042,9 @@ if __name__ == "__main__":
     hero()
     links()
     plan()
+    phases()
     stack()
+    about()
     for project in PROJECTS:
         card(*project)
     footer()

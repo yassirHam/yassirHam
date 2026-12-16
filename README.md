@@ -12,7 +12,10 @@ I'm 22, from Morocco, and a **final-year AI engineering student** at ENSA Al Hoc
 
 I'm looking for a **PFE internship starting January or February 2027** in AI engineering, LLMs, RAG, ML, DL, AI agents, agentic AI, or MLOps. I spent summer 2026 at **UM6P DOT** as a Full-Stack AI Intern building [Dhakira](https://github.com/yassirHam/UM6P_DHAKIRA).
 
-Most of my time goes into making LLMs actually useful, fine-tuning them, plugging them into real documents, and teaching them to say “I don't know” instead of casting Kyōka Suigetsu on you. When I get tired of GPUs, I go bother an ESP32.
+<picture>
+  <source media="(max-width: 620px)" srcset="assets/about-mobile.svg" />
+  <img src="assets/about.svg" width="100%" alt="Most of my time goes into making LLMs actually useful, fine-tuning them, plugging them into real documents, and teaching them to say “I don't know” instead of casting Kyōka Suigetsu on you. When I get tired of GPUs, I go bother an ESP32." />
+</picture>
 
 <details>
 <summary>Who am I when the GPUs are off?</summary>
@@ -29,7 +32,7 @@ Most of my time goes into making LLMs actually useful, fine-tuning them, pluggin
 
 <picture>
   <source media="(max-width: 620px)" srcset="assets/stack-mobile.svg" />
-  <img src="assets/stack.svg" width="100%" alt="Languages · Python, Java, C, C++, JavaScript, TypeScript. AI and data · PyTorch, scikit-learn, PostgreSQL, MySQL, Selenium. Backend · FastAPI, Spring Boot, RabbitMQ, Git, Linux. Cloud and ops · Docker, Kubernetes, Terraform, GitHub Actions, AWS, Azure." />
+  <img src="assets/stack.svg" width="100%" alt="MACHINE LEARNING + VISION · PyTorch, scikit-learn, QLoRA, CLIP, VLMs, PEFT. LLMs + RETRIEVAL · RAG, LangGraph, FAISS, pgvector, Embeddings, Hybrid search. LANGUAGES · Python, Java, C, C++, JavaScript, TypeScript. BACKEND + TOOLS · FastAPI, Spring Boot, RabbitMQ, Git, Linux, Selenium. DATABASES + PIPELINES · PostgreSQL, MySQL, Redis, Spark, Kafka, n8n. CLOUD + OPS · Docker, Kubernetes, Terraform, Actions, AWS, Azure." />
 </picture>
 
 My core stack is **PyTorch, RAG, QLoRA, LangGraph, FastAPI, Spring Boot, Apache Spark, Kafka, Docker, Kubernetes, Terraform** and **MLOps**.
@@ -53,11 +56,10 @@ My core stack is **PyTorch, RAG, QLoRA, LangGraph, FastAPI, Spring Boot, Apache 
 
 <img src="assets/plan.svg" width="100%" alt="ORION models run on SENTINEL's AWS infrastructure" />
 
-**[ORION](https://github.com/yassirHam/orion) · Phase 1 · Research**  
-My research playground. Vision models, time series and knowledge graphs glued together with LangGraph agents, so they can reason about factory sensors and images at the same time.
-
-**[SENTINEL](https://github.com/yassirHam/sentinel) · Phase 2 · MLOps**  
-MLOps on AWS/EKS that deploys models, watches them for drift and rolls back on its own. Infrastructure that doesn't need me awake. That's the plan.
+<div align="center">
+  <a href="https://github.com/yassirHam/orion"><img src="assets/phase-orion.svg" width="388" alt="ORION · Phase 1 · Research. My research playground. Vision models, time series and knowledge graphs glued together with LangGraph agents, so they can reason about factory sensors and images at the same time." /></a>
+  <a href="https://github.com/yassirHam/sentinel"><img src="assets/phase-sentinel.svg" width="388" alt="SENTINEL · Phase 2 · MLOps. MLOps on AWS/EKS that deploys models, watches them for drift and rolls back on its own. Infrastructure that doesn't need me awake. That's the plan." /></a>
+</div>
 
 ### Proof I don't just talk
 
