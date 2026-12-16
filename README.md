@@ -1,8 +1,7 @@
 <div align="center">
-  <img src="assets/hero.svg" width="100%" alt="Yassir Hamri · Data &amp; AI Engineering · LLMs, RAG, MLOps and IoT · Al Hoceima, Morocco" />
+  <img src="assets/hero.svg" width="100%" alt="Yassir Hamri · Forward Deployed AI Engineer (to be) · LLMs, RAG, MLOps and IoT · Al Hoceima, Morocco" />
   <p><em>Since when were you under the impression this was a normal README?</em></p>
   <a href="https://yassir-hamri-portfolio.vercel.app"><img src="assets/link-portfolio.svg" alt="Portfolio" /></a>
-  <a href="https://yassir-hamri-portfolio.vercel.app/pfe-2027/"><img src="assets/link-pfe.svg" alt="PFE 2027 Profile" /></a>
   <a href="https://yassir-hamri-portfolio.vercel.app/assets/YASSIR_HAMRI_CV.pdf"><img src="assets/link-cv.svg" alt="CV (PDF)" /></a>
   <a href="https://linkedin.com/in/yassir-hamri"><img src="assets/link-linkedin.svg" alt="LinkedIn" /></a>
 </div>
@@ -11,7 +10,7 @@
 
 I'm 22, from Morocco, and a **final-year AI engineering student** at ENSA Al Hoceima (Cycle d'Ingénieur). I'm graduating in 2027. Everything is going according to plan.
 
-I'm looking for a **[PFE internship starting January or February 2027](https://yassir-hamri-portfolio.vercel.app/pfe-2027/)** in AI engineering, LLMs, RAG, data, ML, DL, AI agents, agentic AI, or MLOps. I spent summer 2026 at **UM6P DOT** as a Full-Stack AI Intern building [Dhakira](https://github.com/yassirHam/UM6P_DHAKIRA).
+I'm looking for a **PFE internship starting January or February 2027** in AI engineering, LLMs, RAG, ML, DL, AI agents, agentic AI, or MLOps. I spent summer 2026 at **UM6P DOT** as a Full-Stack AI Intern building [Dhakira](https://github.com/yassirHam/UM6P_DHAKIRA).
 
 Most of my time goes into making LLMs actually useful, fine-tuning them, plugging them into real documents, and teaching them to say “I don't know” instead of casting Kyōka Suigetsu on you. When I get tired of GPUs, I go bother an ESP32.
 

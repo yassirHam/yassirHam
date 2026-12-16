@@ -295,12 +295,12 @@ def hero():
 {label(80,56,"kudake, kyōka_suigetsu.py",16,GOLD,mono=True)}
 {label(42,168,"Yassir",124,IVORY,bold=True,tracking=-7)}
 {label(42,275,"Hamri.",124,GOLD,bold=True,tracking=-7)}
-{label(50,321,"Data & AI Engineering",28,IVORY,bold=True,tracking=-.7)}
+{label(50,321,"Forward Deployed AI Engineer (to be)",25,IVORY,bold=True,tracking=-.7)}
 {label(51,351,"LLMs · RAG · MLOps · IoT",17,SAND,mono=True)}
 """
     panel(
         "hero",
-        "Yassir Hamri · Data & AI Engineering · Al Hoceima, Morocco",
+        "Yassir Hamri · Forward Deployed AI Engineer (to be) · Al Hoceima, Morocco",
         1000,
         420,
         art,
@@ -559,7 +559,6 @@ def card(key, title, sub, blurb, tags):
 def links():
     for key, title in [
         ("portfolio", "Portfolio"),
-        ("pfe", "PFE 2027"),
         ("cv", "CV (PDF)"),
         ("linkedin", "LinkedIn"),
     ]:
